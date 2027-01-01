@@ -7,7 +7,7 @@ x-healthcheck-template: &default-healthcheck
 services:
     
   plex:
-    image: lscr.io/linuxserver/plex:latest
+    image: ghcr.io/linuxserver/plex:latest
     container_name: plex
     hostname: plex
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
       test: ["CMD", "curl", "-f", "http://localhost:32400/web/index.html"]
 
   jellyfin:
-    image: lscr.io/linuxserver/jellyfin:latest
+    image: ghcr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
     hostname: jellyfin
     restart: unless-stopped
@@ -46,7 +46,7 @@ services:
       test: ["CMD", "curl", "-f", "http://localhost:8096/health"]
 
   tautulli:
-    image: lscr.io/linuxserver/tautulli:latest
+    image: ghcr.io/linuxserver/tautulli:latest
     container_name: tautulli
     environment:
       - PUID={{ PUID }}
@@ -63,7 +63,7 @@ services:
       test: ["CMD", "curl", "-f", "http://localhost:8181/status"]
     
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
+    image: ghcr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
     networks:
       - arr
@@ -105,7 +105,7 @@ services:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5055/api/v1/settings/public"]
 
   radarr:
-    image: lscr.io/linuxserver/radarr:latest
+    image: ghcr.io/linuxserver/radarr:latest
     container_name: radarr
     networks:
       - arr
@@ -125,7 +125,7 @@ services:
       test: ["CMD", "curl", "-f", "http://localhost:7878"]
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: ghcr.io/linuxserver/sonarr:latest
     container_name: sonarr
     networks:
       - arr
@@ -145,7 +145,7 @@ services:
       test: ["CMD", "curl", "-f", "http://localhost:8989"]
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
+    image: ghcr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
     networks:
       - arr
